@@ -27,22 +27,34 @@ export function HelpClient() {
 
       <div className="flex flex-col gap-6 px-6 pb-12">
         {/* 目次 */}
-        <nav className="flex flex-col gap-1">
-          <span className="text-[11px] uppercase tracking-[2px] text-text-secondary font-medium">
+        <nav
+          aria-labelledby="help-contents-title"
+          className="rounded-xl border border-border-subtle bg-bg-surface px-4"
+        >
+          <h2
+            id="help-contents-title"
+            className="border-b border-border-subtle py-3 text-sm font-semibold text-text-primary"
+          >
             {t("helpContents")}
-          </span>
-          <ul className="mt-2 rounded-xl bg-bg-surface px-4 py-2">
-            {topics.map((topic) => (
+          </h2>
+          <ol className="divide-y divide-border-subtle">
+            {topics.map((topic, index) => (
               <li key={topic.id}>
                 <a
                   href={`#${topic.id}`}
-                  className="block py-2 text-[15px] text-text-primary underline-offset-4 hover:underline"
+                  className="flex min-h-11 items-center gap-3 rounded-md py-2 text-[15px] font-medium text-text-primary underline-offset-4 hover:underline focus-visible:underline"
                 >
-                  {topic.title}
+                  <span
+                    aria-hidden="true"
+                    className="flex size-6 shrink-0 items-center justify-center rounded-full bg-bg-primary text-xs font-semibold tabular-nums text-text-secondary"
+                  >
+                    {index + 1}
+                  </span>
+                  <span>{topic.title}</span>
                 </a>
               </li>
             ))}
-          </ul>
+          </ol>
         </nav>
 
         {topics.map((topic) => (
