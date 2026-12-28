@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  ...(process.env.VERCEL_ENV === "preview" && {
+    outputFileTracingIncludes: {
+      "/*": ["./supabase/preview-db-ca.crt"],
+    },
+  }),
   async headers() {
     return [
       {
